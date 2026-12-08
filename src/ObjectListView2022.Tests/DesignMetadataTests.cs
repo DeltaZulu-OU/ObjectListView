@@ -69,6 +69,39 @@ namespace ObjectListView2022.Tests
                 string.Join(Environment.NewLine, unresolved));
         }
 
+#if !NETFRAMEWORK
+        [TestMethod]
+        [DataRow(typeof(HyperlinkStyle), nameof(HyperlinkStyle.Normal), DesignerSerializationVisibility.Content)]
+        [DataRow(typeof(HyperlinkStyle), nameof(HyperlinkStyle.Over), DesignerSerializationVisibility.Content)]
+        [DataRow(typeof(HyperlinkStyle), nameof(HyperlinkStyle.Visited), DesignerSerializationVisibility.Content)]
+        [DataRow(typeof(HeaderFormatStyle), nameof(HeaderFormatStyle.Hot), DesignerSerializationVisibility.Content)]
+        [DataRow(typeof(HeaderFormatStyle), nameof(HeaderFormatStyle.Normal), DesignerSerializationVisibility.Content)]
+        [DataRow(typeof(HeaderFormatStyle), nameof(HeaderFormatStyle.Pressed), DesignerSerializationVisibility.Content)]
+        [DataRow(typeof(TreeListView.TreeRenderer), nameof(TreeListView.TreeRenderer.LinePen), DesignerSerializationVisibility.Hidden)]
+        [DataRow(typeof(BooleanCellEditor2), nameof(BooleanCellEditor2.Value), DesignerSerializationVisibility.Hidden)]
+        [DataRow(typeof(ColumnButtonRenderer), nameof(ColumnButtonRenderer.ButtonPadding), DesignerSerializationVisibility.Visible)]
+        public void ModernDesignerSerializationMetadataMatchesIntent(Type type, string name, DesignerSerializationVisibility expected)
+        {
+            var property = TypeDescriptor.GetProperties(type)[name];
+            Assert.IsNotNull(property);
+            Assert.AreEqual(expected, property.SerializationVisibility);
+        }
+
+        [TestMethod]
+        [DataRow(typeof(ObjectListView), nameof(ObjectListView.CheckBoxes), false)]
+        [DataRow(typeof(TreeListView.TreeRenderer), nameof(TreeListView.TreeRenderer.IsShowGlyphs), true)]
+        [DataRow(typeof(TreeListView.TreeRenderer), nameof(TreeListView.TreeRenderer.IsShowLines), true)]
+        [DataRow(typeof(TreeListView.TreeRenderer), nameof(TreeListView.TreeRenderer.UseTriangles), false)]
+        public void ModernDesignerBooleanDefaultsAreExplicit(Type type, string name, bool expected)
+        {
+            var property = TypeDescriptor.GetProperties(type)[name];
+            Assert.IsNotNull(property);
+            var attribute = property.Attributes[typeof(DefaultValueAttribute)] as DefaultValueAttribute;
+            Assert.IsNotNull(attribute);
+            Assert.AreEqual(expected, attribute.Value);
+        }
+#endif
+
         private static void AssertConverterTypeResolves(Type decoratedType)
         {
             var attribute = TypeDescriptor.GetAttributes(decoratedType)[typeof(TypeConverterAttribute)] as TypeConverterAttribute;
