@@ -59,6 +59,9 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the value shown by this editor
         /// </summary>
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        #endif
         public new int Value {
             get => decimal.ToInt32(base.Value); set => base.Value = new decimal(value);
         }

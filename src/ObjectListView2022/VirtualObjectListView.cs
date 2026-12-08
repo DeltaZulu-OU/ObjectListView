@@ -78,6 +78,7 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace BrightIdeasSoftware
 {
@@ -258,6 +259,9 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// This property is an implementation detail and should not be altered.
         /// </remarks>
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        #endif
         protected internal bool CheckedObjectsMustStillExistInList { get; set; } = true;
 
         /// <summary>
@@ -405,11 +409,23 @@ namespace BrightIdeasSoftware
                     return;
                 }
 
-                // Get around the 'private' marker on 'virtualListSize' field using reflection
+                // Access the runtime-specific private field to preserve the no-scroll update.
                 if (virtualListSizeFieldInfo == null)
                 {
-                    virtualListSizeFieldInfo = typeof(ListView).GetField("virtualListSize", BindingFlags.NonPublic | BindingFlags.Instance);
-                    System.Diagnostics.Debug.Assert(virtualListSizeFieldInfo != null);
+#if NETFRAMEWORK
+                    const string fieldName = "virtualListSize";
+#else
+                    const string fieldName = "_virtualListSize";
+#endif
+                    virtualListSizeFieldInfo = typeof(ListView).GetField(fieldName, BindingFlags.NonPublic | BindingFlags.Instance);
+                }
+
+                // If the runtime changes its private implementation, preserve correctness
+                // through the public setter, even if it causes additional scrolling.
+                if (virtualListSizeFieldInfo == null)
+                {
+                    base.VirtualListSize = value;
+                    return;
                 }
 
                 // Set the base class private field so that it keeps on working

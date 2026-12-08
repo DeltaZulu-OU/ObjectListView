@@ -34,9 +34,13 @@ jobs:
     # which requires manual review and approval in GitHub repository settings before execution.
     environment:
       name: ${{ github.ref_name == 'master' && 'production' || 'approval-gate' }}
+    name: ${{ matrix.framework }} / ${{ matrix.configuration }}
     strategy:
       fail-fast: false
       matrix:
+        framework:
+          - net481
+          - net10.0-windows
         configuration:
           - Debug
           - Release
@@ -44,13 +48,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: SDK version
+        run: dotnet --info
+
       - uses: microsoft/setup-msbuild@v3
+        if: matrix.framework == 'net481'
 
       - name: Restore
-        run: msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Restore
+        run: dotnet msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Restore
 
-      - name: Build
-        run: msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Build /p:Configuration=${{ matrix.configuration }} /p:RestorePackages=false
+      - name: Build (.NET Framework)
+        if: matrix.framework == 'net481'
+        run: msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Build /p:TargetFramework=${{ matrix.framework }} /p:Configuration=${{ matrix.configuration }} /p:RestorePackages=false
+
+      - name: Build (.NET)
+        if: matrix.framework != 'net481'
+        run: dotnet msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Build /p:TargetFramework=${{ matrix.framework }} /p:Configuration=${{ matrix.configuration }} /p:RestorePackages=false
 
       - name: Test
-        run: dotnet test src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj --configuration ${{ matrix.configuration }} --no-build --no-restore --logger "console;verbosity=normal"
+        run: dotnet test src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj --framework ${{ matrix.framework }} --configuration ${{ matrix.configuration }} --no-build --no-restore --logger "console;verbosity=normal"

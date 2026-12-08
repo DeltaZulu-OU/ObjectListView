@@ -2707,7 +2707,10 @@ namespace BrightIdeasSoftware
             }
 
             // Cache the image so we don't repeat this dreary process
-            OLVSubItem?.ImageSelector = image;
+            if (OLVSubItem is {} oLVSubItemForAssignment)
+            {
+                oLVSubItemForAssignment.ImageSelector = image;
+            }
 
             return image;
         }
@@ -3855,6 +3858,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("ObjectListView"),
         Description("The extra space that surrounds the cell when the SizingMode is TextBounds")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        #endif
         public Size? ButtonPadding {
             get => buttonPadding; set => buttonPadding = value;
         }

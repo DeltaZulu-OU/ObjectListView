@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Target Framework updated to match your current v4.8.1 -->
-    <TargetFramework>net481</TargetFramework>
+    <TargetFrameworks>net481;net10.0-windows</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
     <OutputType>Library</OutputType>
     <RootNamespace>BrightIdeasSoftware</RootNamespace>
     <AssemblyName>ObjectListView</AssemblyName>
@@ -14,7 +14,6 @@
     <!-- Compiler Settings -->
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
   <!-- Global Property Settings -->
@@ -27,7 +26,7 @@
   </PropertyGroup>
 
   <!-- Framework References -->
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net481'">
     <Reference Include="Accessibility" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Data" />

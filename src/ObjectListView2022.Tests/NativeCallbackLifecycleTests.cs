@@ -1,8 +1,10 @@
+using System.ComponentModel;
 using System;
 using System.Drawing;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 using BrightIdeasSoftware;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -147,6 +149,7 @@ namespace ObjectListView2022.Tests
 
         private sealed class CallbackProbeObjectListView : ObjectListView
         {
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
             public bool TrackInvalidations { get; set; }
 
             public int TrackedInvalidations { get; private set; }

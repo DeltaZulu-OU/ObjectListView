@@ -10,6 +10,7 @@
  *
  */
 
+using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -41,16 +42,25 @@ namespace BrightIdeasSoftware
             /// Should the renderer draw glyphs at the expansion points?
             /// </summary>
             /// <remarks>The expansion points will still function to expand/collapse even if this is false.</remarks>
+            #if !NETFRAMEWORK
+            [DefaultValue(true)]
+            #endif
             public bool IsShowGlyphs { get; set; } = true;
 
             /// <summary>
             /// Should the renderer draw lines connecting siblings?
             /// </summary>
+            #if !NETFRAMEWORK
+            [DefaultValue(true)]
+            #endif
             public bool IsShowLines { get; set; } = true;
 
             /// <summary>
             /// Return the pen that will be used to draw the lines between branches
             /// </summary>
+            #if !NETFRAMEWORK
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+            #endif
             public Pen LinePen { get; set; }
 
             /// <summary>
@@ -59,6 +69,9 @@ namespace BrightIdeasSoftware
             /// <remarks>
             /// This looks best with ShowLines = false
             /// </remarks>
+            #if !NETFRAMEWORK
+            [DefaultValue(false)]
+            #endif
             public bool UseTriangles { get; set; } = false;
 
             #endregion Configuration properties

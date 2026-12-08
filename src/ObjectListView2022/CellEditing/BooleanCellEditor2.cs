@@ -50,6 +50,9 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the value shown by this editor
         /// </summary>
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        #endif
         public bool? Value {
             get => CheckState switch
             {
@@ -72,6 +75,9 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets how the checkbox will be aligned
         /// </summary>
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        #endif
         public new HorizontalAlignment TextAlign {
             get => CheckAlign switch
             {

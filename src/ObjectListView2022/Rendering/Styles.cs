@@ -181,6 +181,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("Appearance"),
          Description("How should hyperlinks be drawn")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        #endif
         public CellStyle Normal { get; set; }
 
         /// <summary>
@@ -188,6 +191,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("Appearance"),
          Description("How should hyperlinks be drawn when the mouse is over them?")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        #endif
         public CellStyle Over { get; set; }
 
         /// <summary>
@@ -195,6 +201,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("Appearance"),
          Description("How should hyperlinks be drawn after they have been clicked")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        #endif
         public CellStyle Visited { get; set; }
 
         /// <summary>
@@ -202,6 +211,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("Appearance"),
          Description("What cursor should be shown when the mouse is over a link?")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        #endif
         public Cursor OverCursor { get; set; }
     }
 
@@ -263,6 +275,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("Appearance"),
          Description("How should the header be drawn when the mouse is over it?")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        #endif
         public HeaderStateStyle Hot { get; set; }
 
         /// <summary>
@@ -270,6 +285,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("Appearance"),
          Description("How should a column header normally be drawn")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        #endif
         public HeaderStateStyle Normal { get; set; }
 
         /// <summary>
@@ -277,6 +295,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("Appearance"),
          Description("How should a column header be drawn when it is pressed")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        #endif
         public HeaderStateStyle Pressed { get; set; }
 
         /// <summary>

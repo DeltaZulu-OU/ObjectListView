@@ -582,6 +582,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 using System.Windows.Forms.VisualStyles;
 
 namespace BrightIdeasSoftware
@@ -1196,6 +1197,9 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Should this list show checkboxes?
         /// </summary>
+        #if !NETFRAMEWORK
+        [DefaultValue(false)]
+        #endif
         public new bool CheckBoxes {
             get => base.CheckBoxes;
             set {
@@ -1487,7 +1491,10 @@ namespace BrightIdeasSoftware
 
                 dropSink = value;
                 AllowDrop = (value != null);
-                dropSink?.ListView = this;
+                if (dropSink is {} dropSinkForAssignment)
+                {
+                    dropSinkForAssignment.ListView = this;
+                }
 
                 // Start listening for events on the new sink
                 if (value is SimpleDropSink newSink)
@@ -1636,7 +1643,10 @@ namespace BrightIdeasSoftware
             get => FocusedItem == null ? null : ((OLVListItem)FocusedItem).RowObject;
             set {
                 var item = ModelToItem(value);
-                item?.Focused = true;
+                if (item is {} itemForAssignment)
+                {
+                    itemForAssignment.Focused = true;
+                }
             }
         }
 
@@ -1654,7 +1664,11 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("The image list from which group header will take their images"),
          DefaultValue(null)]
+#if NETFRAMEWORK
         public ImageList GroupImageList {
+#else
+        public new ImageList GroupImageList {
+#endif
             get => groupImageList;
             set {
                 groupImageList = value;
@@ -1829,7 +1843,10 @@ namespace BrightIdeasSoftware
             get => headerWordWrap;
             set {
                 headerWordWrap = value;
-                headerControl?.WordWrap = value;
+                if (headerControl is {} headerControlForAssignment)
+                {
+                    headerControlForAssignment.WordWrap = value;
+                }
             }
         }
 
@@ -2911,6 +2928,9 @@ namespace BrightIdeasSoftware
         /// as this will work:
         /// <code>listView1.SmallImageList = listView1.SmallImageList;</code></para>
         /// </remarks>
+        #if !NETFRAMEWORK
+        [DefaultValue(null)]
+        #endif
         public new ImageList SmallImageList {
             get => shadowedImageList;
             set {
@@ -11791,7 +11811,10 @@ namespace BrightIdeasSoftware
             foreach (var column in AllColumns)
             {
                 filterAware = column.Renderer as IFilterAwareRenderer;
-                filterAware?.Filter = ModelFilter;
+                if (filterAware is {} filterAwareForAssignment)
+                {
+                    filterAwareForAssignment.Filter = ModelFilter;
+                }
             }
         }
 

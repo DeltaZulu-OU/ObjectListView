@@ -63,6 +63,9 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets the value shown by this editor
         /// </summary>
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        #endif
         public new double Value {
             get => Convert.ToDouble(base.Value); set => base.Value = Convert.ToDecimal(value);
         }
