@@ -14,7 +14,6 @@
     <!-- Compiler Settings -->
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
   <!-- Global Property Settings -->
