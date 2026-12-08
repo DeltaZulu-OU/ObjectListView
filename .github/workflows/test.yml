@@ -34,9 +34,13 @@ jobs:
     # which requires manual review and approval in GitHub repository settings before execution.
     environment:
       name: ${{ github.ref_name == 'master' && 'production' || 'approval-gate' }}
+    name: ${{ matrix.framework }} / ${{ matrix.configuration }} / C# ${{ matrix.language }}
     strategy:
       fail-fast: false
       matrix:
+        language:
+          - '10.0'
+          - latest
         framework:
           - net481
           - net10.0-windows
@@ -55,10 +59,10 @@ jobs:
         run: dotnet --info
 
       - name: Restore
-        run: dotnet msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Restore
+        run: dotnet msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Restore /p:LangVersion=${{ matrix.language }}
 
       - name: Build
-        run: dotnet msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Build /p:TargetFramework=${{ matrix.framework }} /p:Configuration=${{ matrix.configuration }} /p:RestorePackages=false
+        run: dotnet msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Build /p:TargetFramework=${{ matrix.framework }} /p:Configuration=${{ matrix.configuration }} /p:RestorePackages=false /p:LangVersion=${{ matrix.language }}
 
       - name: Test
-        run: dotnet test src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj --framework ${{ matrix.framework }} --configuration ${{ matrix.configuration }} --no-build --no-restore --logger "console;verbosity=normal"
+        run: dotnet test src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj --framework ${{ matrix.framework }} --configuration ${{ matrix.configuration }} -p:LangVersion=${{ matrix.language }} --no-build --no-restore --logger "console;verbosity=normal"
