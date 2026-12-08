@@ -2707,7 +2707,10 @@ namespace BrightIdeasSoftware
             }
 
             // Cache the image so we don't repeat this dreary process
-            OLVSubItem?.ImageSelector = image;
+            if (OLVSubItem is {} oLVSubItemForAssignment)
+            {
+                oLVSubItemForAssignment.ImageSelector = image;
+            }
 
             return image;
         }

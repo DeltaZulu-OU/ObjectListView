@@ -1491,7 +1491,10 @@ namespace BrightIdeasSoftware
 
                 dropSink = value;
                 AllowDrop = (value != null);
-                dropSink?.ListView = this;
+                if (dropSink is {} dropSinkForAssignment)
+                {
+                    dropSinkForAssignment.ListView = this;
+                }
 
                 // Start listening for events on the new sink
                 if (value is SimpleDropSink newSink)
@@ -1640,7 +1643,10 @@ namespace BrightIdeasSoftware
             get => FocusedItem == null ? null : ((OLVListItem)FocusedItem).RowObject;
             set {
                 var item = ModelToItem(value);
-                item?.Focused = true;
+                if (item is {} itemForAssignment)
+                {
+                    itemForAssignment.Focused = true;
+                }
             }
         }
 
@@ -1837,7 +1843,10 @@ namespace BrightIdeasSoftware
             get => headerWordWrap;
             set {
                 headerWordWrap = value;
-                headerControl?.WordWrap = value;
+                if (headerControl is {} headerControlForAssignment)
+                {
+                    headerControlForAssignment.WordWrap = value;
+                }
             }
         }
 
@@ -11802,7 +11811,10 @@ namespace BrightIdeasSoftware
             foreach (var column in AllColumns)
             {
                 filterAware = column.Renderer as IFilterAwareRenderer;
-                filterAware?.Filter = ModelFilter;
+                if (filterAware is {} filterAwareForAssignment)
+                {
+                    filterAwareForAssignment.Filter = ModelFilter;
+                }
             }
         }
 

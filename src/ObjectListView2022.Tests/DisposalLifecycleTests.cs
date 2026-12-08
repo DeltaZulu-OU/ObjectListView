@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
@@ -71,6 +72,7 @@ namespace ObjectListView2022.Tests
             public bool CreateColumnFilterCalled { get; private set; }
             public bool HotItemUpdateCalled { get; private set; }
             public bool SortCalled { get; private set; }
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
             public bool DisposeDuringSort { get; set; }
 
             protected override void ApplyExtendedStyles()

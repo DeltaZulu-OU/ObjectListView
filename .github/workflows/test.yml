@@ -58,10 +58,18 @@ jobs:
       - name: SDK version
         run: dotnet --info
 
+      - uses: microsoft/setup-msbuild@v3
+        if: matrix.framework == 'net481'
+
       - name: Restore
         run: dotnet msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Restore /p:LangVersion=${{ matrix.language }}
 
-      - name: Build
+      - name: Build (.NET Framework)
+        if: matrix.framework == 'net481'
+        run: msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Build /p:TargetFramework=${{ matrix.framework }} /p:Configuration=${{ matrix.configuration }} /p:RestorePackages=false /p:LangVersion=${{ matrix.language }}
+
+      - name: Build (.NET)
+        if: matrix.framework != 'net481'
         run: dotnet msbuild src/ObjectListView2022.Tests/ObjectListView2022.Tests.csproj /t:Build /p:TargetFramework=${{ matrix.framework }} /p:Configuration=${{ matrix.configuration }} /p:RestorePackages=false /p:LangVersion=${{ matrix.language }}
 
       - name: Test
