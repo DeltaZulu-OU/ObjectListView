@@ -39,7 +39,9 @@ using System;
 using System.Collections;
 using System.Drawing;
 using System.Runtime.InteropServices;
+#if NETFRAMEWORK
 using System.Security.Permissions;
+#endif
 using System.Windows.Forms;
 
 namespace BrightIdeasSoftware
@@ -728,7 +730,9 @@ namespace BrightIdeasSoftware
         /// Mess with the basic message pump of the tooltip
         /// </summary>
         /// <param name="msg"></param>
+#if NETFRAMEWORK
         [SecurityPermission(SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.UnmanagedCode)]
+#endif
         protected override void WndProc(ref Message msg)
         {
             //System.Diagnostics.Trace.WriteLine(String.Format("xx {0:x}", msg.Msg));

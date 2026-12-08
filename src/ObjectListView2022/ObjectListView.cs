@@ -582,6 +582,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 using System.Windows.Forms.VisualStyles;
 
 namespace BrightIdeasSoftware
@@ -1196,6 +1197,9 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Should this list show checkboxes?
         /// </summary>
+        #if !NETFRAMEWORK
+        [DefaultValue(false)]
+        #endif
         public new bool CheckBoxes {
             get => base.CheckBoxes;
             set {
@@ -1654,7 +1658,11 @@ namespace BrightIdeasSoftware
         [Category("ObjectListView"),
          Description("The image list from which group header will take their images"),
          DefaultValue(null)]
+#if NETFRAMEWORK
         public ImageList GroupImageList {
+#else
+        public new ImageList GroupImageList {
+#endif
             get => groupImageList;
             set {
                 groupImageList = value;
@@ -2911,6 +2919,9 @@ namespace BrightIdeasSoftware
         /// as this will work:
         /// <code>listView1.SmallImageList = listView1.SmallImageList;</code></para>
         /// </remarks>
+        #if !NETFRAMEWORK
+        [DefaultValue(null)]
+        #endif
         public new ImageList SmallImageList {
             get => shadowedImageList;
             set {

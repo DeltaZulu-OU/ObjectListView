@@ -78,6 +78,7 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace BrightIdeasSoftware
 {
@@ -258,6 +259,9 @@ namespace BrightIdeasSoftware
         /// <remarks>
         /// This property is an implementation detail and should not be altered.
         /// </remarks>
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        #endif
         protected internal bool CheckedObjectsMustStillExistInList { get; set; } = true;
 
         /// <summary>

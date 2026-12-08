@@ -3855,6 +3855,9 @@ namespace BrightIdeasSoftware
         /// </summary>
         [Category("ObjectListView"),
         Description("The extra space that surrounds the cell when the SizingMode is TextBounds")]
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        #endif
         public Size? ButtonPadding {
             get => buttonPadding; set => buttonPadding = value;
         }

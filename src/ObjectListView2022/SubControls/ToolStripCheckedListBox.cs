@@ -25,6 +25,7 @@
  * If you wish to use this code in a closed source application, please contact phillip.piper@gmail.com.
  */
 
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -60,6 +61,9 @@ namespace BrightIdeasSoftware
         /// <summary>
         /// Gets or sets whether an item should be checked when it is clicked
         /// </summary>
+        #if !NETFRAMEWORK
+        [DefaultValue(false)]
+        #endif
         public bool CheckedOnClick {
             get => CheckedListBoxControl.CheckOnClick; set => CheckedListBoxControl.CheckOnClick = value;
         }

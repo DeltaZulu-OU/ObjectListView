@@ -56,6 +56,9 @@ namespace BrightIdeasSoftware
             Maximum = 9999999;
         }
 
+        #if !NETFRAMEWORK
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        #endif
         public new uint Value {
             get => decimal.ToUInt32(base.Value); set => base.Value = new decimal(value);
         }
